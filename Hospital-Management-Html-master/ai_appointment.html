@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Appointment System</title>
+
+        <!-- Web Fonts -->
+        <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:400,300,600&amp;subset=cyrillic,latin">
+
+        <!-- CSS Global Compulsory -->
+        <link rel="stylesheet" href="assets/plugins/bootstrap/css/bootstrap.min.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+
+        <!-- CSS Header and Footer -->
+        <link rel="stylesheet" href="assets/css/header.css">
+        <link rel="stylesheet" href="assets/css/footer.css">
+
+        <!-- CSS Implementing Plugins -->
+        <link rel="stylesheet" href="assets/plugins/line-icons-pro/styles.css">
+        <link rel="stylesheet" href="assets/plugins/line-icons/line-icons.css">
+        <link rel="stylesheet" href="assets/plugins/font-awesome/css/font-awesome.min.css">
+
+        <!-- CSS Customization -->
+        <link rel="stylesheet" href="assets/css/custom.css">
+
+<style>
+.chatbox{
+width:60%;
+margin:auto;
+border:2px solid #28a745;
+padding:20px;
+border-radius:10px;
+margin-top:40px;
+background: #f9f9f9;
+}
+.bot{
+color:green;
+font-weight:bold;
+}
+.appointment-details {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    display: none;
+}
+.emergency {
+    background: #fff1f2;
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.12);
+}
+.normal {
+    background: #eafaf0;
+    border-color: #28a745;
+}
+.status-banner {
+    margin: 12px 0 16px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: none;
+}
+.status-banner.emergency {
+    display: block;
+    background: #fff1f2;
+    border: 1px solid #dc3545;
+    color: #b02a37;
+}
+.status-banner.normal {
+    display: block;
+    background: #eefaf1;
+    border: 1px solid #28a745;
+    color: #1f7a34;
+}
+.result-box {
+    margin-top: 15px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    line-height: 1.7;
+    border-left: 5px solid transparent;
+    background: #f8f9fa;
+}
+.result-box.emergency {
+    background: #fff1f2;
+    border-left-color: #dc3545;
+    color: #b02a37;
+}
+.result-box.normal {
+    background: #eefaf1;
+    border-left-color: #28a745;
+    color: #1f7a34;
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+<!--=== Header v1 ===-->
+<div class="header-v1">
+<!-- Topbar -->
+<div class="topbar-v1">
+<div class="container">
+<div class="row">
+<div class="col-md-6">
+        <ul class="list-inline top-v1-contacts">
+        <li>
+        <i class="fa fa-envelope"></i> Email: unityhospital@gmail.com
+        </li>
+        <li>
+        <i class="fa fa-phone"></i> Contact no : 88666 00555
+        </li>
+        </ul>
+</div>
+</div>
+</div>
+</div>
+
+<!-- End Topbar -->
+
+                <!-- Navbar -->
+                <div class="navbar mega-menu" role="navigation">
+                <div class="container">
+                <!-- Brand and toggle get grouped for better mobile display -->
+                <div class="res-container">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                </button>
+
+                <div class="navbar-brand">
+                <a href="index.html">
+                <img src="assets/img/logo/unity_white.jpg" alt="Logo">
+                </a>
+                </div>
+                </div><!--/end responsive container-->
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse navbar-responsive-collapse">
+                <div class="res-container">
+                <ul class="nav navbar-nav">
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+
+
+                <!-- Home  -->
+                <li class="mega-menu-fullwidth">
+                <a href="index.html" >
+                HOME
+                </a>
+
+                </li>
+                <!-- End Home-->
+
+                <!-- About Us -->
+                <li class="mega-menu-fullwidth">
+                <a href="about.html" >
+                ABOUT US
+                </a>	
+                </li>
+                <!-- End About us -->
+
+                <!-- Doctors -->
+                <li class="mega-menu-fullwidth">
+                <a href="doctors.html" >
+                DOCTORS
+                </a>
+
+                </li>
+                <!-- End Doctors -->
+
+
+                <!-- Gallery -->
+                <li class="mega-menu-fullwidth">
+                <a href="gallery.html" >
+                GALLERY
+                </a>
+
+                </li>
+                <!-- End Gallery -->
+
+
+                <!-- Blog -->
+                <li class="mega-menu-fullwidth">
+                <a href="blog.html" >
+                BLOGS
+                </a>	
+                </li>
+                <!-- End Blog -->
+
+                <!-- Contact Us -->
+                <li class="mega-menu-fullwidth">
+                <a href="contact.html" >
+                CONTACT US
+                </a>	
+                </li>
+                <!-- End Contact us -->
+
+                <!-- Registration -->
+                <li class="mega-menu-fullwidth">
+                <a href="registration.html" >
+                REGISTRATION
+                </a>	
+                </li>
+                <!-- End registration -->
+
+                <!-- login -->
+                <li class="mega-menu-fullwidth">
+                <a href="login.html" >
+                LOGIN
+                </a>	
+                </li>
+                <!-- End login -->
+
+                <!-- Appointment -->
+                <li class="mega-menu-fullwidth">
+                <a href="ai_appointment.html">
+                BOOK AI_APPOINTMENT
+                </a>
+
+                </li>
+                <!-- End Appointment -->
+
+                </ul>
+
+                </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                <!-- End Navbar -->
+
+
+<div class="container">
+<h2 style="text-align:center;margin-top:20px;">🤖 AI Appointment Booking System</h2>
+
+<div class="chatbox">
+<p class="bot">AI Assistant: Enter your symptoms</p>
+
+<input type="text" id="symptom" class="form-control" placeholder="Example: chest pain, fever, accident">
+
+<br>
+<button onclick="aiCheck()" class="btn btn-primary">Check Appointment</button>
+
+<p id="result" style="margin-top:15px;font-size:18px;"></p>
+</div>
+
+<div id="appointmentDetails" class="appointment-details">
+    <h3>Appointment Details</h3>
+    <div id="bookingStatus" class="status-banner"></div>
+    <div id="doctorInfo"></div>
+    <button id="bookAppointmentBtn" class="btn btn-success" style="display:none; margin: 15px 0;">Confirm & Book Appointment</button>
+    <h4>Hospital Information</h4>
+    <p><strong>Name:</strong> Unity Hospital</p>
+    <p><strong>Location:</strong> Hyderabad, India</p>
+    <p><strong>Phone:</strong> 886 666 00555</p>
+    <p><strong>Email:</strong> unityhospital@gmail.com</p>
+    <p><strong>Address:</strong> Unity Hospital, Hyderabad, IN</p>
+    <p><strong>Services:</strong> Cardiac Sciences, Neuro Sciences, Orthopaedics, Cancer, Emergency Medicine, Solid Organ Transplants</p>
+    <p><strong>Mission:</strong> Deliver high quality, affordable healthcare services to the broader population in India.</p>
+    <p><strong>Facilities:</strong> 300+ beds, state-of-the-art modern facility spread over 10 acres.</p>
+</div>
+</div>
+
+<!--=== Footer ===-->
+<div class="footer-v1">
+<div class="footer">
+<div class="container">
+<div class="row">
+<!-- About -->
+<div class="col-md-3 " style="margin-bottom: 40px;">
+<a href="index.html"><img id="logo-footer" class="footer-logo" src="assets/img/logo/unity_white.jpg" alt=""></a>
+<p>At Unity Hospital, we are convinced that 'quality' and 'lowest cost' are not mutually exclusive when it comes to healthcare delivery.</p>
+<p>Our mission is to deliver high quality, affordable healthcare services to the broader population in India.</p>
+</div><!--/col-md-3-->
+<!-- End About -->
+
+<!-- Latest -->
+<div class="col-md-3 " style="margin-bottom: 40px;">
+<div class="posts">
+<div class="headline"><h2>Latest Posts</h2></div>
+<ul class="list-unstyled latest-list">
+<li>
+<a href="blog.html">Incredible content</a>
+<small>December 16, 2026</small>
+</li>
+<li>
+<a href="gallery.html">Latest Images</a>
+<small>December 16, 2026</small>
+</li>
+<li>
+<a href="terms.html">Terms and Conditions</a>
+<small>December 16, 2026</small>
+</li>
+</ul>
+</div>
+</div><!--/col-md-3-->
+<!-- End Latest -->
+
+<!-- Link List -->
+<div class="col-md-3 " style="margin-bottom: 40px;">
+<div class="headline"><h2>Useful Links</h2></div>
+<ul class="list-unstyled link-list">
+<li><a href="about.html">About us</a><i class="fa fa-angle-right"></i></li>
+<li><a href="Contact.html">Contact us</a><i class="fa fa-angle-right"></i></li>
+<li><a href="ai_appointment.html">Book AI_Appointment</a><i class="fa fa-angle-right"></i></li>
+</ul>
+</div><!--/col-md-3-->
+<!-- End Link List -->
+
+<!-- Address -->
+<div class="col-md-3 map-img " style="margin-bottom: 40px;">
+<div class="headline"><h2>Contact Us</h2></div>
+<address class="" style="margin-bottom: 40px;">
+Unity Hospital <br />
+Hyderabad, IN <br />
+Phone: 886 666 00555 <br />
+Email: unityhospital@gmail.com 
+</address>
+</div><!--/col-md-3-->
+<!-- End Address -->
+</div>
+</div>
+</div><!--/footer-->
+
+<div class="copyright">
+<div class="container">
+<div class="row">
+<div class="col-md-6">
+<p>
+2026 &copy; All Rights Reserved.
+<a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a>
+</p>
+</div>
+
+<!-- Social Links -->
+<div class="col-md-6">
+<ul class="footer-socials list-inline">
+<li>
+<a href="http://www.facebook.com" class="tooltips" data-toggle="tooltip" data-placement="top" title="" data-original-title="Facebook">
+<i class="fa fa-facebook"></i>
+</a>
+</li>
+<li>
+<a href="http://www.skype.com" class="tooltips" data-toggle="tooltip" data-placement="top" title="" data-original-title="Skype">
+<i class="fa fa-skype"></i>
+</a>
+</li>
+<li>
+<a href="http://www.googleplus.com" class="tooltips" data-toggle="tooltip" data-placement="top" title="" data-original-title="Google Plus">
+<i class="fa fa-google-plus"></i>
+</a>
+</li>
+<li>
+<a href="http://www.linkedin.com" class="tooltips" data-toggle="tooltip" data-placement="top" title="" data-original-title="Linkedin">
+<i class="fa fa-linkedin"></i>
+</a>
+</li>
+<li>
+<a href="http://www.Pinterest.com" class="tooltips" data-toggle="tooltip" data-placement="top" title="" data-original-title="Pinterest">
+<i class="fa fa-pinterest"></i>
+</a>
+</li>
+<li>
+<a href="http://www.twitter.com" class="tooltips" data-toggle="tooltip" data-placement="top" title="" data-original-title="Twitter">
+<i class="fa fa-twitter"></i>
+</a>
+</li>
+</ul>
+</div>
+<!-- End Social Links -->
+</div>
+</div>
+</div><!--/copyright-->
+</div>
+<!--=== End Footer ===-->
+</div><!--/wrapper-->
+
+<script type="text/javascript" src="assets/plugins/jquery/jquery.min.js"></script>
+<script type="text/javascript" src="js/api.js"></script>
+<script>
+const EMERGENCY_KEYWORDS = [
+    "heart", "chest pain", "cardiac", "accident", "injury", "trauma",
+    "breathing", "emergency", "critical", "stroke", "unconscious",
+    "bleeding", "severe pain", "burn", "fracture"
+];
+
+function showBookingStatus(type, message) {
+    var banner = document.getElementById("bookingStatus");
+    banner.className = "status-banner " + type;
+    banner.innerHTML = message;
+    banner.style.display = "block";
+}
+
+function getDoctorAssignment(symptoms) {
+    if (symptoms.includes("heart") || symptoms.includes("chest pain") || symptoms.includes("cardiac")) {
+        return {
+            name: "Dr. Jeel Patel",
+            details: "Specialization: CCU & ICU<br>Qualification: MBBS<br>Contact: unityhospital@gmail.com"
+        };
+    }
+
+    if (symptoms.includes("accident") || symptoms.includes("injury") || symptoms.includes("trauma") || symptoms.includes("fracture")) {
+        return {
+            name: "Dr. Dhruv Shah",
+            details: "Specialization: General Surgery<br>Qualification: MBBS, MS, DNB<br>Contact: unityhospital@gmail.com"
+        };
+    }
+
+    if (symptoms.includes("breathing") || symptoms.includes("lung") || symptoms.includes("respiratory")) {
+        return {
+            name: "Dr. Sahil Achhava",
+            details: "Specialization: Neurology<br>Qualification: MBBS<br>Contact: unityhospital@gmail.com"
+        };
+    }
+
+    if (symptoms.includes("skin") || symptoms.includes("dermatology") || symptoms.includes("rash")) {
+        return {
+            name: "Dr. Yagnesh Patel",
+            details: "Specialization: Dermatology<br>Qualification: MD<br>Contact: unityhospital@gmail.com"
+        };
+    }
+
+    if (symptoms.includes("eye") || symptoms.includes("vision") || symptoms.includes("ophthalmology")) {
+        return {
+            name: "Dr. Namita Bhoj",
+            details: "Specialization: Eye Specialist<br>Qualification: MBBS, MS, MD<br>Contact: unityhospital@gmail.com"
+        };
+    }
+
+    if (symptoms.includes("child") || symptoms.includes("pediatric") || symptoms.includes("baby")) {
+        return {
+            name: "Dr. Harshil Patel",
+            details: "Specialization: Child Care<br>Qualification: Consultant<br>Contact: unityhospital@gmail.com"
+        };
+    }
+
+    if (symptoms.includes("fever") || symptoms.includes("cold") || symptoms.includes("flu")) {
+        return {
+            name: "Dr. Vijeta Kumari",
+            details: "Specialization: Health Checkup<br>Qualification: MBBS<br>Contact: unityhospital@gmail.com"
+        };
+    }
+
+    return {
+        name: "Dr. Harman",
+        details: "Specialization: Health Checkup<br>Qualification: MBBS<br>Contact: unityhospital@gmail.com"
+    };
+}
+
+function renderDoctorInfo(doctorName, doctorDetails, time, priorityLabel) {
+    var detailParts = doctorDetails.split('<br>');
+    var specialization = (detailParts[0] || '').split(': ')[1] || 'General Medicine';
+    var qualification = (detailParts[1] || '').split(': ')[1] || 'MBBS';
+    var contact = (detailParts[2] || '').split(': ')[1] || 'unityhospital@gmail.com';
+
+    return "<p><strong>Doctor:</strong> " + doctorName + "</p>" +
+        "<p><strong>Specialization:</strong> " + specialization + "</p>" +
+        "<p><strong>Qualification:</strong> " + qualification + "</p>" +
+        "<p><strong>Contact:</strong> " + contact + "</p>" +
+        "<p><strong>Priority:</strong> " + priorityLabel + "</p>" +
+        "<p><strong>Appointment Time:</strong> " + time + "</p>";
+}
+
+async function aiCheck() {
+    var rawSymptoms = document.getElementById("symptom").value.trim();
+    var s = rawSymptoms.toLowerCase();
+    var r = document.getElementById("result");
+    var details = document.getElementById("appointmentDetails");
+    var btn = document.getElementById("bookAppointmentBtn");
+    var bookingStatus = document.getElementById("bookingStatus");
+    var hospital = "Unity Hospital";
+    var now = new Date();
+
+    if (!s) {
+        r.innerHTML = "<b style='color:#dc3545'>Please enter your symptoms first.</b>";
+        details.style.display = "none";
+        btn.style.display = "none";
+        bookingStatus.style.display = "none";
+        return;
+    }
+
+    var doctor = getDoctorAssignment(s);
+    var isEmergency = EMERGENCY_KEYWORDS.some(function(keyword) {
+        return s.includes(keyword);
+    });
+    var appointmentTime;
+    var time;
+
+    details.style.display = "block";
+
+    if (isEmergency) {
+        appointmentTime = new Date(now.getTime() + 30 * 60 * 1000);
+        time = appointmentTime.toLocaleString();
+        r.innerHTML = "<div class='result-box emergency'><strong>🚨 Emergency case detected.</strong> Appointment is being booked immediately. Please proceed to the hospital.<br><br><strong>Assigned Doctor:</strong> " + doctor.name + "<br>" + doctor.details + "<br><br><strong>Hospital:</strong> " + hospital + "<br><strong>Time:</strong> " + time + "</div>";
+        document.getElementById("doctorInfo").innerHTML = renderDoctorInfo(doctor.name, doctor.details, time, "Emergency - immediate attention");
+        details.className = "appointment-details emergency";
+        btn.style.display = "none";
+        showBookingStatus("emergency", "🚨 <strong>Emergency priority confirmed.</strong> Your appointment is now being booked immediately.");
+        await bookAppointment(rawSymptoms, doctor.name, appointmentTime, true, true);
+    } else {
+        var tomorrow = new Date(now);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        tomorrow.setHours(10, 0, 0, 0);
+        appointmentTime = tomorrow;
+        time = tomorrow.toLocaleString();
+        r.innerHTML = "<div class='result-box normal'><strong>Normal case detected.</strong> Appointment scheduled after emergency cases.<br><br><strong>Assigned Doctor:</strong> " + doctor.name + "<br>" + doctor.details + "<br><br><strong>Hospital:</strong> " + hospital + "<br><strong>Time:</strong> " + time + "</div>";
+        document.getElementById("doctorInfo").innerHTML = renderDoctorInfo(doctor.name, doctor.details, time, "Normal");
+        details.className = "appointment-details normal";
+        showBookingStatus("normal", "✅ <strong>Normal case.</strong> Please confirm below to book your appointment.");
+        btn.className = "btn btn-success";
+        btn.textContent = "Confirm & Book Appointment";
+        btn.style.display = "inline-block";
+        btn.disabled = false;
+        btn.onclick = function() {
+            bookAppointment(rawSymptoms, doctor.name, appointmentTime, false, false);
+        };
+    }
+}
+
+async function bookAppointment(symptoms, doctorName, appointmentTime, isEmergency, autoBooked) {
+    var btn = document.getElementById("bookAppointmentBtn");
+    var resultText = document.getElementById("result");
+
+    try {
+        if (isEmergency) {
+            showBookingStatus("emergency", "🚨 <strong>Emergency detected.</strong> Booking your appointment immediately...");
+        } else {
+            btn.textContent = 'Booking...';
+            btn.disabled = true;
+        }
+
+        var result = await hospitalAPI.bookAppointment({
+            symptoms: symptoms,
+            doctorName: doctorName,
+            appointmentDateTime: appointmentTime.toISOString(),
+            isEmergency: isEmergency,
+            notes: `AI-assigned appointment for: ${symptoms}`
+        });
+
+        if (!result.success) {
+            throw new Error(result.message || 'Booking failed');
+        }
+
+        var appointment = result.appointment || {};
+        var doctorInfo = appointment.doctor || {};
+        var bookedDoctorName = typeof doctorInfo === 'object' ? (doctorInfo.name || doctorName) : (doctorInfo || doctorName);
+        var bookedDateValue = appointment.appointmentDate || appointment.date || appointmentTime.toISOString();
+        var bookedTimeValue = appointment.appointmentTime || appointment.time || appointmentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        var bookedDateLabel = new Date(bookedDateValue).toLocaleDateString();
+        var confirmationId = appointment.id || 'Generated';
+        var statusText = (appointment.status || (isEmergency ? 'confirmed' : 'scheduled')).toUpperCase();
+        var successColor = isEmergency ? '#dc3545' : '#28a745';
+        var successMessage = isEmergency
+            ? "🚨 Emergency appointment booked immediately! Confirmation ID: " + confirmationId + ". Please reach the hospital right away."
+            : "✅ Appointment booked successfully! Confirmation ID: " + confirmationId + ".";
+
+        resultText.innerHTML = "<div class='result-box " + (isEmergency ? "emergency" : "normal") + "'><strong>" + successMessage + "</strong><br><br><strong>Assigned Doctor:</strong> " + bookedDoctorName + "<br><strong>Status:</strong> " + statusText + "<br><strong>Date:</strong> " + bookedDateLabel + "<br><strong>Time:</strong> " + bookedTimeValue + "</div>";
+        showBookingStatus(isEmergency ? "emergency" : "normal", successMessage);
+
+        btn.style.display = "inline-block";
+        btn.className = isEmergency ? "btn btn-danger" : "btn btn-success";
+        btn.textContent = isEmergency ? "Emergency Appointment Booked" : "Appointment Booked";
+        btn.disabled = true;
+
+        alert((isEmergency ? '🚨 Emergency appointment booked immediately!' : '✅ Appointment booked successfully!') +
+            "\n\nConfirmation ID: " + confirmationId +
+            "\nDoctor: " + bookedDoctorName +
+            "\nDate/Time: " + bookedDateLabel + " " + bookedTimeValue +
+            "\nStatus: " + statusText);
+    } catch (error) {
+        showBookingStatus("emergency", "⚠️ Booking failed. " + (error.message || 'Please try again.'));
+        alert('Failed to book appointment: ' + (error.message || 'Please try again.'));
+
+        if (isEmergency) {
+            btn.style.display = "inline-block";
+            btn.className = "btn btn-danger";
+            btn.textContent = "Retry Emergency Booking";
+            btn.disabled = false;
+            btn.onclick = function() {
+                bookAppointment(symptoms, doctorName, appointmentTime, true, false);
+            };
+        } else {
+            btn.textContent = 'Confirm & Book Appointment';
+            btn.disabled = false;
+        }
+    }
+}
+
+// Check if user is logged in
+window.addEventListener('load', function() {
+	console.log('ai_appointment onload - token:', localStorage.getItem('token'));
+	console.log('isAuthenticated:', hospitalAPI.isAuthenticated());
+
+	var legacyLoginUser = localStorage.getItem('loggedInUser') || sessionStorage.getItem('loggedInUser');
+	if (!hospitalAPI.isAuthenticated() && !legacyLoginUser) {
+		alert('Please login first to book an appointment.');
+		window.location.href = 'login.html';
+		return;
+	}
+
+	console.log('User authenticated OK');
+});
+</script>
+
+</body>
+</html>
+
